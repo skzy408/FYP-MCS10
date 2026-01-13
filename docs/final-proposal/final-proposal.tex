@@ -1,0 +1,165 @@
+\documentclass[11pt]{report}
+
+\usepackage{amsmath, amsthm, amssymb, amsfonts, mathtools, nccmath}
+\usepackage{verbatim}
+\usepackage{thmtools}
+\usepackage{graphicx}
+\usepackage{setspace}
+\usepackage{geometry}
+\usepackage{float}
+\usepackage{hyperref}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage{framed}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{tcolorbox}
+\usepackage{caption}
+\usepackage{array}
+\usepackage{calc}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{listings}
+\usepackage{shellesc}
+\usepackage{titlesec}
+\usepackage{tikz}
+\usepackage{subcaption}
+\usepackage{csquotes}
+\usepackage{pdfpages}
+\usepackage{csvsimple}
+\usepackage[backend=biber, style=apa, maxbibnames=99, maxcitenames=3, mincitenames=1]{biblatex}
+
+\usetikzlibrary{positioning, arrows.meta}
+
+\colorlet{LightGray}{White!90!Periwinkle}
+\colorlet{LightOrange}{Orange!15}
+\colorlet{LightGreen}{Green!15}
+
+\renewcommand{\lstlistingname}{}
+
+\newcommand{\HRule}[1]{\rule{\linewidth}{#1}}
+
+\newcommand{\quickwordcount}[1]{%
+    \immediate\write18{texcount -1 -v0 -sum -merge -q -incbib #1.tex > aux/#1-words.sum}%
+    \input{aux/#1-words.sum}words%
+}
+
+\declaretheoremstyle[name=Theorem,]{thmsty}
+\declaretheorem[style=thmsty,numberwithin=section]{theorem}
+\tcolorboxenvironment{theorem}{colback=LightGray}
+
+\declaretheoremstyle[name=Proposition,]{prosty}
+\declaretheorem[style=prosty,numberlike=theorem]{proposition}
+\tcolorboxenvironment{proposition}{colback=LightOrange}
+
+\declaretheoremstyle[name=Principle,]{prcpsty}
+\declaretheorem[style=prcpsty,numberlike=theorem]{principle}
+\tcolorboxenvironment{principle}{colback=LightGreen}
+
+\setstretch{1.2}
+\geometry{
+    textheight=9in,
+    textwidth=5.5in,
+    top=1in,
+    headheight=12pt,
+    headsep=25pt,
+    footskip=30pt,
+    lmargin=1in,
+    rmargin=1in,
+    bmargin=1in
+}
+
+\lstset{
+    basicstyle=\ttfamily,     % Font style
+    numberstyle=\tiny\color{gray}, % Line numbers style
+    stepnumber=1,             % Numbering steps
+    backgroundcolor=\color{lightgray}, % Background color
+    showspaces=false,         % Show spaces
+    showstringspaces=false,   % Show spaces in strings
+    showtabs=false,           % Show tabs
+    frame=single,             % Frame around the code
+    rulecolor=\color{black},  % Frame color
+    captionpos=b,             % Caption position (b=bottom, t=top)
+    breaklines=true,          % Break long lines
+    breakatwhitespace=false,  % Break lines at whitespace
+    tabsize=4,                % Tab size
+    keywordstyle=\color{blue}, % Keyword color
+    commentstyle=\color{green}, % Comment color
+    stringstyle=\color{red}    % String color
+}
+
+\titleformat{\chapter}[hang]   
+{\normalfont\Huge\bfseries}{\thechapter}{0.5em}{}   
+\titlespacing*{\chapter}{0pt}{-50pt}{2pt}
+
+\titleformat{\section}[hang]   
+{\normalfont\huge\bfseries}{\thesection}{0.5em}{}   
+\titlespacing*{\section}{0pt}{5pt}{5pt}
+
+\titleformat{\subsection}
+{\normalfont\Large\bfseries}{\thesubsection}{0.5em}{} % Numbering and spacing
+\titlespacing*{\subsection}{0pt}{5pt}{5pt}
+
+% Redefine the subsection format
+% \titleformat{\subsection}
+% {\normalfont\Large\bfseries}{\thesubsection}{1em}{} % Numbering and spacing
+% \titlespacing*{\subsection}{0pt}{3.5ex plus 1ex minus .2ex}{0.4ex plus .2ex}
+
+\IfFileExists{references/bibliography.bib}{
+    \addbibresource{references/bibliography.bib}
+}{%
+    \ShellEscape{mkdir references}   
+    \ShellEscape{echo.> references/bibliography.bib}
+}
+
+% ------------------------------------------------------------------------------
+% Cover Page and ToC
+% ------------------------------------------------------------------------------
+
+\title{ \normalsize \textsc{}
+    \\ [2.0cm]
+    \HRule{1.5pt} \\
+    \LARGE \textbf{
+        \uppercase{Project Proposal \& Background Research}
+        \HRule{1.5pt} \\ [0.6cm] \LARGE{IOT Based Crop Monitoring System}
+    }
+}
+
+\author{
+    MCS10 \\
+    \textbf{Chang Yi Zhong} 33991499 \\
+    \textbf{Gerard Chong Woon Kai} 33244413 \\
+    \textbf{Tnew Jing Yuan} 33599734 \\
+    \textbf{Samantha Khoo Zhi Yen} 33274681
+}
+
+\date{
+    \vfill
+    \quickwordcount{final-proposal}
+}
+
+\begin{document}
+%TC:ignore
+\maketitle
+\tableofcontents
+%TC:endignore
+\newpage
+% ------------------------------------------------------------------------------
+
+\input{content/introduction.tex}
+\input{content/literature-review.tex}
+\input{content/management-plan.tex}
+\input{content/external-design.tex}
+\input{content/methodology.tex}
+\input{content/test-planning.tex}
+\input{content/conclusion.tex}
+
+%TC:ignore
+\input{content/appendix.tex}
+\printbibliography[heading=bibintoc, title={References}]
+%TC:endignore
+
+% ------------------------------------------------------------------------------
+\end{document}

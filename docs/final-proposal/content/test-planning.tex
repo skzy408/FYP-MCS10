@@ -1,0 +1,35 @@
+\chapter{Test Planning}
+Throughout the development phase, testing is crucial to ensure the functionality of the system. To ensure 
+the system works as intended, tests are run concurrently with the development of the system to prevent 
+issues and bugs from becoming a problem as the system is being built from the ground up. \\
+\\
+\textbf{\Large{Sensor Data Collection}} \\
+Each sensor will be tested to ensure its capability to capture data accurately in various environmental 
+conditions. Calibration and sensor responsiveness will be tested as well to ensure sensors are functioning 
+properly. Multiple sensors will run simultaneously to similar conditions where anomaly readings will 
+determine malfunctioning sensors. \\
+\\
+\textbf{\Large{Data Transmission \& Communication Protocol}} \\
+The wireless communication between sensor nodes towards the central node within the sensor network will be 
+tested for its functionality. Tests will include the integrity of the data packet sent as well as the 
+latency between sensor nodes. After the base tests for data transmission, integration of the chosen 
+clustering algorithm will be tested for node communication and data aggregation. Synchronization of data 
+collection can be tested after to ensure a comprehensive set of data can be collected. \\
+\\
+\textbf{\Large{Scalability}} \\
+Incorporation of new sensor nodes into the system will be tested to meet the design rationale for easy 
+installation. Sensor nodes will be added into the system where new formations and scheduling for new 
+clusters will be formed by the system to ensure efficiency for data transmission. \\
+\\
+\textbf{\Large{Database Testing}} \\
+Data collected at the central node will be tested to see if it can connect with the online database 
+integrated to the system. With the connectivity to WiFi from the ESP32, the ability to store and extract 
+custom data packets from the central node will be tested to ensure data  can be stored and prepared for data 
+processing. \\
+\\
+\textbf{\Large{System Testing}} \\
+Once the system is fully developed, another round of testing will be performed to ensure the components of 
+the system can function well together with no issues or bugs overall. The system testing will involve test 
+runs on the system with different scenarios such as addition and removal of sensor nodes to test cluster 
+scheduling, as well as altering positions of existing sensor nodes to test the data transmission algorithm 
+and data collection synchronization.

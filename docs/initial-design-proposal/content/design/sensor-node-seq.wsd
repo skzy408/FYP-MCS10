@@ -1,0 +1,63 @@
+@startuml sensor-node-seq
+    Participant MCU as MCU
+    Participant Timer as Tim
+    Participant Sensors as Sens
+    Participant DataPackager as Dpack
+    Participant MeshNetwork as Mesh
+
+    activate MCU
+    activate Mesh
+    MCU -> Mesh : Check connection
+    Mesh --> MCU : Connection status
+
+    MCU -> Mesh : Sync time with network
+    Mesh --> MCU : Sync package returned
+
+    MCU -> Tim : Set data collection trigger
+    activate Tim
+    Tim --> MCU : Timer running
+
+    MCU -> Sens : Initialize Sensors
+    activate Sens
+    Sens --> MCU : Sensors initialized
+    MCU -> Sens : Calibrate sensors
+
+    loop until node offline
+        alt Timer triggered
+            Tim -> MCU : Start data collection
+            MCU -> Sens : Read sensor data
+            Sens --> MCU : return data
+
+            MCU -> Dpack : Package data
+            activate Dpack
+            Dpack --> MCU : return data package
+            deactivate Dpack
+            MCU -> MCU : Buffer data package
+
+            alt Node is connected to network
+                MCU -> Mesh : Transmit sensor data to root
+            else disconnected from network
+                MCU -> MCU : Node in buffer mode
+            end
+        else Timer not triggered
+            MCU -> MCU : Run untimed routine
+        end
+
+        alt disconnected from network
+            Mesh -> MCU : Disconnected
+
+            MCU -> Tim : Stop timer
+            deactivate Tim
+            MCU -> Sens : Deactivate sensors
+            deactivate Sens
+
+            MCU -> MCU : Disconnected routine
+
+            alt diconnected for a fixed time
+                MCU -> MCU : shutdown routine
+
+                deactivate MCU
+            end
+        end
+    end
+@enduml

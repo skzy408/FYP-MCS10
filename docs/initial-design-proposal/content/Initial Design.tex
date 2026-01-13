@@ -1,0 +1,70 @@
+\section*{Initial Design}
+For our initial proposal of the project firmware design, we have
+chosen to use a control flow diagram for our design on our networking
+side of the firmware, while using a sequence diagram for the data 
+collection and hardware to hardware interaction part of the firmware.
+
+\subsection*{Network Control Flow Diagram}
+\begin{figure}[H]
+    \centering
+    \includegraphics[keepaspectratio, scale=0.5]{content/design/mesh-network.png}
+    \caption{}
+\end{figure}
+
+\subsection*{Firmware Sequence Diagram}
+\begin{figure}[H]
+    \centering
+    \includegraphics[keepaspectratio, scale=0.5]{content/design/sensor-node-seq.png}
+    \caption{}
+\end{figure}
+
+\newpage
+\subsection*{Design Explanation}
+Given that our project main revolves around a mesh network communication 
+and data collection through various sensors, we decided to separate
+the different parts of the firmware into two different diagrams. \\
+
+The reason to use the two representations for each firmware section
+is due to the nature of the firmware itself, the networking side of
+the firmware main relies on a flow and loop of network connection
+status to dictate the firmware behavior, therefore a control flow 
+diagram is used. The data collection and hardware to hardware interaction
+is handled by a sequence diagram, due to the nature of a lifetime
+and interaction dynamic between each component is of concern. \\
+
+Looking at the network firmware design, it all boils down to the 
+interaction of every node in the network that is not a root node, 
+the entry point will check for any parent nodes that are online and
+attempts a connection to resume nominal operation, but if none exist 
+the node will attempt the connection until the idle time is reached
+where it will terminate. The network depth condition is due to the 
+fact that we are using a tree network topology where a tree depth is 
+specified to maintain overall balance and efficiency. Finally, since
+this is a network based firmware, that routing table is updated after
+successful connection and each node will update its status to the
+network root in fixed cycles to maintain network integrity and
+synchronization. \\
+
+The sequence diagram as illustrated has the participation of the 
+microcontroller unit (MCU), timer unit, sensor units, data packager,
+and the mesh network. As stated previously, the firmware is in a 
+singular binary package, but the segregated the design representations
+only, so the connection line is shown for continuity purpose. \\
+
+After connection is established the node will attempt a synchronization
+with the network to set the correct data collection time trigger to
+the timer. Since we are trying to do sensor based data collection
+in an IOT network, real time and synchronized collection is paramount.
+Thus, we decided to employ a deterministic periodic scheduling
+mechanism for the data collection using a synchronized timer and
+preset timed triggers. On the concern of network data package congestion and bandwidth 
+limitation, we decided on a packaging our data in an at least 
+minimal package size to avoid excessive communication if we were to 
+send each sensor reading as a single package. \\
+
+Finally, since this is an initial design and the modular nature of
+the project, the sensors participant encompasses all potential sensors
+that can be used in the nodes, as we generalized the interaction to
+sensor initialization, calibration and reading, which all hardware
+sensors will need in terms of hardware interaction, any intricacies
+will not be illustrated as it is not of concern in a sequence diagram.

@@ -1,0 +1,178 @@
+\documentclass[11pt]{report}
+
+\usepackage{amsmath, amsthm, amssymb, amsfonts, mathtools}
+\usepackage{thmtools}
+\usepackage{graphicx}
+\usepackage{setspace}
+\usepackage{geometry}
+\usepackage{float}
+\usepackage{hyperref}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage{framed}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{tcolorbox}
+\usepackage{caption}
+\usepackage{array}
+\usepackage{calc}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{colortbl}
+\usepackage{listings}
+\usepackage{shellesc}
+\usepackage{subcaption}
+\usepackage{titlesec}
+\usepackage{tikz}
+\usepackage{svg}
+\usepackage[backend=biber, style=authoryear, maxbibnames=99, maxcitenames=3, mincitenames=1]{biblatex}
+
+\colorlet{LightGray}{White!90!Periwinkle}
+\colorlet{LightOrange}{Orange!15}
+\colorlet{LightGreen}{Green!15}
+
+\newcommand{\HRule}[1]{\rule{\linewidth}{#1}}
+
+\declaretheoremstyle[name=Theorem,]{thmsty}
+\declaretheorem[style=thmsty,numberwithin=section]{theorem}
+\tcolorboxenvironment{theorem}{colback=LightGray}
+
+\declaretheoremstyle[name=Proposition,]{prosty}
+\declaretheorem[style=prosty,numberlike=theorem]{proposition}
+\tcolorboxenvironment{proposition}{colback=LightOrange}
+
+\declaretheoremstyle[name=Principle,]{prcpsty}
+\declaretheorem[style=prcpsty,numberlike=theorem]{principle}
+\tcolorboxenvironment{principle}{colback=LightGreen}
+
+\setstretch{1.15}
+\geometry{
+    textheight=8in,
+    textwidth=5.5in,
+    top=1in,
+    headheight=12pt,
+    headsep=25pt,
+    footskip=30pt,
+    lmargin=1in,
+    rmargin=1in,
+    bmargin=1in
+}
+
+\lstset{
+    basicstyle=\ttfamily,     % Font style
+    numberstyle=\tiny\color{gray}, % Line numbers style
+    stepnumber=1,             % Numbering steps
+    backgroundcolor=\color{lightgray}, % Background color
+    showspaces=false,         % Show spaces
+    showstringspaces=false,   % Show spaces in strings
+    showtabs=false,           % Show tabs
+    frame=single,             % Frame around the code
+    rulecolor=\color{black},  % Frame color
+    captionpos=b,             % Caption position (b=bottom, t=top)
+    breaklines=true,          % Break long lines
+    breakatwhitespace=false,  % Break lines at whitespace
+    tabsize=4,                % Tab size
+    keywordstyle=\color{blue}, % Keyword color
+    commentstyle=\color{green}, % Comment color
+    stringstyle=\color{red}    % String color
+}
+
+\titleformat{\section}[display]   
+{\normalfont\Huge\bfseries}{\sectiontitlename\ \thechapter}{}{}   
+\titlespacing*{\section}{0pt}{5pt}{5pt}
+
+% \IfFileExists{references/bibliography.bib}{
+%     \addbibresource{references/bibliography.bib}
+% }{%
+%     \ShellEscape{mkdir references}   
+%     \ShellEscape{echo.> references/bibliography.bib}
+% }
+
+% ------------------------------------------------------------------------------
+% Cover Page and ToC
+% ------------------------------------------------------------------------------
+
+\title{ \normalsize \textsc{}
+    \\ [2.0cm]
+    \HRule{1.5pt} \\
+    \LARGE \textbf{
+        \uppercase{FIT3161}
+        \HRule{1.5pt} \\ [0.6cm] \LARGE{Project Management 2}
+    }
+}
+
+\author{
+    \textbf{Chang Yi Zhong} 33991499 \\
+    \textbf{Gerard Chong Woon Kai} 33244413 \\
+    \textbf{Tnew Jing Yuan} 33599734 \\
+    \textbf{Samantha Khoo Zhi Yen} 33274681
+}
+
+\date{}
+
+\begin{document}
+\maketitle
+% ------------------------------------------------------------------------------
+
+\section*{Introduction}
+\subsection*{Project Introduction}
+This project focuses on the Development of IoT-Based Soil \& Crop Monitoring for Team A,
+where the goal is to implement a sensor network for real-time monitoring 
+that efficiently acquires and wirelessly transmits data using microcontrollers. 
+Taking this project will give us the chance to  integrate a system that could help 
+in the field of agriculture. This project involves using sensors and microcontrollers
+to integrate a sensor network capable of monitoring wide areas of farmland while efficiently
+acquiring data and wireless transmitting data, which will benefit farmland owners and assist 
+research in the field of agriculture.
+
+\subsection*{Project Management}
+
+An aspect of a successful project is effective project management where it 
+ensures tasks are delivered in a desired quality and on time. It helps to plan tasks 
+to be operated optimally when working with a budget. Project management also requires 
+clear, concise and effective communication between team members and project stakeholders, 
+mitigating risks and allows for efficient resource management.
+
+% ------------------------------------------------------------------------------
+
+\section*{Project MindMap}
+\includegraphics*[width=\textwidth]{mindmap/pm-map.pdf}
+
+\newpage
+\section*{MindMap Explanation}
+Mindmaps are visual tools used to capture and organise ideas and information for a project.It breaks down 
+complex topics into smaller chunks that can be easily understood and manageable, which helps to analyze 
+different aspects of a project. They can be used for planning, brainstorming as well as tracking progress 
+of a project's development, which is a useful tool for project management. This document displays a 
+breakdown of this project's components which will include tasks, required resources and risks which will 
+give an insightful overview of the project's scope and structure.
+
+\input{content/internode.tex}
+\input{content/scope.tex}
+\input{content/schedule.tex}
+\input{content/resource.tex}
+\input{content/integration.tex}
+\input{content/risk.tex}
+\input{content/communication.tex}
+\input{content/quality.tex}
+\input{content/financial.tex}
+
+% ------------------------------------------------------------------------------
+
+\newpage
+\section*{Short Essay}
+\input{content/short_essay.tex}
+
+% ------------------------------------------------------------------------------
+
+\section*{Appendix}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{gantt_chart/gantt_chart.pdf}
+    \caption{Gantt Chart for Short Essay}
+\end{figure}
+
+% ------------------------------------------------------------------------------
+\end{document}

@@ -1,0 +1,17 @@
+{
+    "cSpell.words": [
+        "Communet",
+        "PROGMEM",
+        "SSID"
+    ],
+    "C_Cpp.errorSquiggles": "Disabled",
+    "files.associations": {
+        "*.rmd": "markdown",
+        "*.tcc": "cpp",
+        "unordered_map": "cpp",
+        "fstream": "cpp",
+        "istream": "cpp",
+        "ostream": "cpp",
+        "sstream": "cpp"
+    }
+}

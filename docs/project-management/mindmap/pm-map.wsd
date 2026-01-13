@@ -1,0 +1,108 @@
+@startwbs pm map
+skinparam backgroundColor #2E2E2E
+skinparam nodeBorderColor #FFFFFF
+skinparam nodeFontColor #FFFFFF
+skinparam nodeBackgroundColor #4F4F4F
+skinparam nodeBorderThickness 2
+skinparam arrowColor #FFFFFF
+skinparam arrowThickness 2
+
+* IOT Based Soil & Crop Monitoring
+** Scope Management
+*** Project Deliverables
+**** Wireless Sensor Network
+***** In Scope
+****** Off the shelf electronics and sensors
+****** Sensor Calibration
+***** Out of Scope
+****** Custom Sensors
+****** Custom Protocols
+***** Assumptions
+****** Sensor needed are off the shelf available
+****** Pre-existing communication protocols are sufficient for data transmission
+***** Constraints
+****** Limited Power for Sensor Network Nodes
+****** Limited bandwidth for bulk data transmission
+**** Database
+***** In Scope
+****** Realtime Database
+****** Sensor network to Database transmission protocol
+***** Out of Scope
+****** Custom Database
+****** Data packet structure
+***** Assumptions
+****** Pre-existing databases choices are sufficient
+***** Constraints
+****** Limited transmission bandwidth
+****** Generalized access method (Ease of Integration with Team B)
+*** Project Exclusions
+**** Data analysis
+**** Detail data visualization
+
+** Schedule Management
+*** Timeline
+**** Start month: Aug 2024
+**** End month: Apr 2025
+*** Milestones
+**** Sensor network hardware requirements
+**** Sensor network data transmission protocol
+**** Sensor network hardware
+**** Sensor network firmware
+**** Database data collection
+*** Scheduling Method
+**** Gantt Chart
+
+** Resource Management
+*** Bill of Materials
+*** Firmware Version Control
+**** Git
+
+** Integration Management
+*** Development Methodology
+**** Agile
+***** User stories
+***** User epics
+***** Stand-ups
+***** Sprints
+**** Iterative
+***** Iterative implementation of features
+***** Maintain project correctness
+
+** Risk Management
+*** Risk Identification
+**** Risks
+***** Online git repository corruption
+***** Delay in hardware shipment
+***** Hardware failure
+**** Opportunities
+***** Schedule overestimation
+***** Readily available hardware
+
+** Communication Management
+*** Communication Methods
+**** Voice/Video Chats
+**** Group Chats
+**** Physical meetings
+*** Communication Frequency
+**** Weekly
+**** Dynamic on request
+
+** Quality Management
+*** Quality Metrics
+**** Code Quality
+***** Standardized code practices
+**** Hardware Quality
+***** Iterative tests
+**** Documentation Quality
+***** Standardized templates
+*** Development Methodology
+**** Sprint checkpoints
+***** Sprint reviews
+***** Sprint retrospectives
+**** Iterative sprints
+
+** Financial Management
+*** Bill of Materials
+*** Expense documentation
+
+@endwbs

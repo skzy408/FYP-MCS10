@@ -1,0 +1,38 @@
+@startuml mesh-network
+start
+
+while(Connected to parent?) is (false)
+    if(Idle time threshold reached?) then (true)
+        stop
+    else (false)
+        :Scan mesh network;
+
+        if(Parent node exist and alive?) then (true)
+            :Initiate connection;
+        else (false)
+            if(Idle timer started?) then (true)
+            else (false)
+                :Start idle timer;
+            endif
+        endif
+    endif
+endwhile (true)
+
+if(Network depth reached?) then (true)
+    :Set self as leaf node;
+else (false)
+    :Set self as intermediate 
+    parent node;
+endif
+
+:Update routing table;
+
+while(Connected to network?) is (true)
+    :Send node status in
+    fixed time cycle;
+
+    :Node specific workload;
+endwhile (false)
+
+stop
+@enduml

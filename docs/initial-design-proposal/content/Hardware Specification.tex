@@ -1,0 +1,149 @@
+\section*{Hardware Specification}
+
+\subsection*{Microcontroller}
+\begin{longtable}
+    {
+    |>{\centering\arraybackslash}m{0.2\textwidth}
+    |>{\centering\arraybackslash}m{0.35\textwidth}
+    |>{\centering\arraybackslash}m{0.35\textwidth}
+    |
+    }
+    \hline
+    & 
+    \textbf{EP32 (Selected)} & 
+    \textbf{EP8266} \\
+    \hline
+    \endfirsthead
+    \textbf{Processing Power} & 
+    Dual-core, 240 MHz & 
+    Single-core, 80 MHz \\
+    \hline
+    \textbf{Connectivity} & 
+    Wi-Fi + Bluetooth & 
+    Wi-Fi only \\
+    \hline
+    \textbf{GPIO Pins} & 
+    34 GPIO pins & 
+    17 GPIO pins \\
+    \hline
+    \textbf{Power Efficiency} & 
+    Lower power consumption in deep sleep & 
+    Slightly higher power consumption \\
+    \hline
+    \textbf{Cost} & 
+    Comparatively expensive & 
+    Cheaper \\
+    \hline
+\end{longtable}
+The ESP32 is selected over the ESP8266 due to its superior processing 
+power, connectivity, and scalability, which make it ideal for a 
+real-time IoT-based agricultural monitoring system. The ESP32 offers 
+a dual-core processor running at 240 MHz compared to the single-core 
+80 MHz of the ESP8266, enabling it to handle multiple sensors and 
+tasks simultaneously. This is particularly important in complex 
+systems where real-time data processing from multiple sensors is 
+required. Additionally, the ESP32 supports both Wi-Fi and Bluetooth, 
+while the ESP8266 only offers Wi-Fi. The dual connectivity of the 
+ESP32 provides flexibility for future expansions, such as adding 
+Bluetooth-enabled devices or peripherals. With 34 GPIO pins, the ESP32 
+also allows for the integration of more sensors and actuators, making 
+it more scalable than the ESP8266, which only has 17 GPIO pins. 
+Although the ESP32 is slightly more expensive, its energy efficiency 
+in deep sleep mode, superior performance, and flexibility make it the 
+optimal choice for this project.
+
+\subsection*{Soil Moisture Sensor}
+\begin{longtable}
+    {
+    |>{\centering\arraybackslash}m{0.2\textwidth}
+    |>{\centering\arraybackslash}m{0.35\textwidth}
+    |>{\centering\arraybackslash}m{0.35\textwidth}
+    |
+    }
+    \hline
+    & 
+    \textbf{Capacitive (Selected)} & 
+    \textbf{Resistive} \\
+    \hline
+    \endfirsthead
+    \textbf{Durability} & 
+    No corrosion, long-lasting & 
+    Prone to corrosion \\
+    \hline
+    \textbf{Accuracy} & 
+    Highly accurate & 
+    Moderate accuracy \\
+    \hline
+    \textbf{Power Consumption} & 
+    Low & 
+    Low \\
+    \hline
+    \textbf{Cost} & 
+    Slightly more expensive & 
+    Cheaper \\
+    \hline
+\end{longtable}
+The Capacitive Soil Moisture Sensor is chosen over the resistive 
+version due to its durability and accuracy, making it better suited 
+for long-term use in agricultural environments. Unlike resistive 
+sensors, which tend to corrode over time due to constant contact with 
+moisture, the capacitive sensor measures the dielectric permittivity 
+of the soil without direct exposure to water, preventing corrosion and 
+prolonging the sensor's lifespan. This ensures that the sensor 
+provides consistent and reliable readings over extended periods. 
+Capacitive sensors are more accurate in detecting soil moisture levels, 
+which is crucial for automating irrigation systems and ensuring crops 
+receive the right amount of water. Given that this project is focused 
+on real-time monitoring in outdoor environments, the higher durability 
+and accuracy of the capacitive sensor outweigh the slightly higher 
+cost compared to resistive sensors.
+
+\subsection*{Humidity and Temperature Sensor}
+\begin{longtable}
+    {
+    |>{\centering\arraybackslash}m{0.2\textwidth}
+    |>{\centering\arraybackslash}m{0.35\textwidth}
+    |>{\centering\arraybackslash}m{0.35\textwidth}
+    |
+    }
+    \hline
+    & 
+    \textbf{DHT22 (Selected)} & 
+    \textbf{DHT11} \\
+    \hline
+    \textbf{Temperature Range} & 
+    $-40 - 80°C$ & 
+    $0 - 50°C$ \\
+    \hline
+    \textbf{Humidity Range} & 
+    $0 - 100\%$ RH & 
+    $20 - 90\%$ RH \\
+    \hline
+    \textbf{Accuracy} & 
+    $\pm 0.5°C$ (temperature), $\pm 2 - 5\%$ RH & 
+    $\pm 2°C$ (temperature), $\pm 5\%$ RH \\
+    \hline
+    \textbf{Sampling Rate} & 
+    1 reading every 2 seconds & 
+    1 reading per second \\
+    \hline
+    \textbf{Cost} & 
+    Slightly more expensive & 
+    Cheaper \\
+    \hline
+\end{longtable}
+The DHT22 is selected over the DHT11 due to its superior accuracy and 
+broader measurement range, making it more suitable for agricultural 
+applications where precise environmental monitoring is critical. The 
+DHT22 offers a temperature range of -40°C to 80°C and a humidity range 
+of $0-100\%$ RH, compared to the DHT11's narrower temperature range of 
+$0-50°C$ and humidity range of $20-90\%$ RH. These wider ranges allow 
+the DHT22 to function effectively in more extreme environmental 
+conditions, ensuring that the system can handle sudden temperature 
+fluctuations and high humidity levels common in agricultural fields. 
+Furthermore, the DHT22 provides more accurate readings, with an error 
+margin of $\pm0.5°C$ for temperature and $\pm2-5\%$ for humidity, 
+making it better suited for precision monitoring. Although the DHT22 is 
+slightly more expensive and has a slower sampling rate, the benefits of 
+its higher accuracy and wider range make it the preferred option for 
+maintaining optimal crop-growing conditions.

@@ -1,0 +1,212 @@
+<html>
+    <head>
+        <title> Live Data Updates from Firebase </title>
+        <script src="https://cdn.plot.ly/plotly-2.30.0.min.js"></script>
+        <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+        <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+        <style>
+        body {
+            font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+            padding: 5px;
+            background-color: #eeeeeeee;
+        }
+
+        .header-bar {
+            background-color: #0f223d;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            font-size: 3em;
+            font-weight: bold;
+            border-radius: 10px;
+            margin-top: 5px;
+            margin-bottom: 20px;
+        }
+
+        .chart-container {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: space-around;
+        }
+
+        .chart-box {
+            flex: 1;
+            min-width: 300px;
+            max-width: 33%;
+            height: 500px;
+        }
+
+        .chart-title {
+            background-color: #0a3f29;
+            color: white;
+            text-align: center;
+            padding: 10px;
+            font-size: 1.5em;
+            margin: 10px 0;
+            border-radius: 15px;
+        }
+    </style>
+    </head>
+    <body>
+        <div class="header-bar">
+            MCS10 FYP 2025 - Real Time Graphs
+        </div>
+
+        <div class="chart-container">
+            <div class="chart-box">
+                <div class="chart-title">Temperature Graph</div>
+                <div id="temp_chart"></div>
+            </div>
+            <div class="chart-box">
+                <div class="chart-title">Humidity Graph</div>
+                <div id="humidity_chart"></div>
+            </div>
+            <div class="chart-box">
+                <div class="chart-title">Moisture Graph</div>
+                <div id="moisture_chart"></div>
+            </div>
+        </div>
+
+        <script>
+            const fbconfig = {
+                apiKey: "AIzaSyDn5XvJLyIpuHNGf2qYjHjJSwFd42T4hZo",
+                authDomain: "mcs10-fyp-2025.firebaseapp.com",
+                databaseURL: "https://mcs10-fyp-2025-default-rtdb.asia-southeast1.firebasedatabase.app",
+                projectId: "mcs10-fyp-2025",
+                storageBucket: "mcs10-fyp-2025.firebasestorage.app",
+                messagingSenderId: "59524295803",
+                appId: "1:59524295803:web:a440bd6c0d9b76e5d1c6de"
+            };
+
+            const fbapp = firebase.initializeApp(fbconfig);
+            const fbdb = firebase.database();
+
+            const datapath = fbdb.ref("/json");
+
+            datapath.on('value', (snapshot) => {
+                const allNodes = snapshot.val();
+                if (!allNodes) return;
+
+                const tempData = [];
+                const humidityData = [];
+                const moistureData = [];
+
+                Object.entries(allNodes).forEach(([senderId, readings]) => {
+                    const timestamps = [];
+                    const temp = [];
+                    const humidity = [];
+                    const moisture = [];
+
+                    const sortedEntries = Object.entries(readings).sort((a, b) => {
+                        const timeA = new Date(a[1].TIMESTAMP);
+                        const timeB = new Date(b[1].TIMESTAMP);
+                        return timeA - timeB;
+                    });
+
+                    const userOffsetMinutes = new Date().getTimezoneOffset();
+
+                    function parseLocalTimestampToUTC(timestampStr) {
+                        const localDate = new Date(timestampStr);
+                        const offsetMs = localDate.getTimezoneOffset() * 60 * 1000;
+                        const utcDate = new Date(localDate.getTime() - offsetMs);
+                        return utcDate.toISOString();
+                    };
+
+                    sortedEntries.forEach(([tsKey, reading]) => {
+                        const timeLabel = parseLocalTimestampToUTC(reading.TIMESTAMP);
+                        timestamps.push(timeLabel);
+                        temp.push(reading.TEMPERATURE);
+                        humidity.push(reading.HUMIDITY);
+                        moisture.push(reading.MOISTURE);
+                    });
+
+                    tempData.push({
+                        x: timestamps,
+                        y: temp,
+                        name: `Node ${senderId}`,
+                        type: 'scatter',
+                        mode: 'lines+markers'
+                    })
+
+                    humidityData.push({
+                        x: timestamps,
+                        y: humidity,
+                        name: `Node ${senderId}`,
+                        type: 'scatter',
+                        mode: 'lines+markers'
+                    })
+
+                    moistureData.push({
+                        x: timestamps,
+                        y: moisture,
+                        name: `Node ${senderId}`,
+                        type: 'scatter',
+                        mode: 'lines+markers'
+                    });
+                });
+
+                const temp_layout = {
+                    xaxis: { title: 'Time', type: 'date', gridcolor: '#77777777' },
+                    yaxis: { title: 'Temperature (℃)', autorange: true, gridcolor: '#77777777' },
+                    margin: { t: 20, b: 100 },
+                    font: { color: '#000000' },
+                    legend: {
+                        orientation: 'h',
+                        yanchor: 'top',
+                        y: -0.20,
+                        xanchor: 'center',
+                        x: 0.1
+                    },
+                    plot_bgcolor: '#f5f5f5',
+                    paper_bgcolor: '#eeeeee'
+                };
+
+                const humidity_layout = {
+                    xaxis: { title: 'Time', type: 'date', gridcolor: '#77777777' },
+                    yaxis: { title: 'Humidity (%)', autorange: true, gridcolor: '#77777777' },
+                    margin: { t: 20, b: 100 },
+                    font: { color: '#000000' },
+                    legend: {
+                        orientation: 'h',
+                        yanchor: 'top',
+                        y: -0.20,
+                        xanchor: 'center',
+                        x: 0.1
+                    },
+                    plot_bgcolor: '#f5f5f5',
+                    paper_bgcolor: '#eeeeee'
+                };
+
+                const moisture_layout = {
+                    xaxis: { title: 'Time', type: 'date', gridcolor: '#77777777' },
+                    yaxis: { title: 'Water Volume (ml/cm³)', autorange: true, gridcolor: '#77777777' },
+                    margin: { t: 20, b: 100 },
+                    font: { color: '#000000' },
+                    legend: {
+                        orientation: 'h',
+                        yanchor: 'top',
+                        y: -0.20,
+                        xanchor: 'center',
+                        x: 0.1
+                    },
+                    plot_bgcolor: '#f5f5f5',
+                    paper_bgcolor: '#eeeeee'
+                };
+
+                Plotly.newPlot('temp_chart', tempData, temp_layout, {
+                    displayModeBar: true,
+                    displaylogo: false
+                });
+                Plotly.newPlot('humidity_chart', humidityData, humidity_layout, {
+                    displayModeBar: true,
+                    displaylogo: false
+                });
+                Plotly.newPlot('moisture_chart', moistureData, moisture_layout, {
+                    displayModeBar: true,
+                    displaylogo: false
+                });
+            });
+        </script>
+    </body>
+</html>

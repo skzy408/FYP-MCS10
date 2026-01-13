@@ -1,0 +1,98 @@
+\chapter{External Design}
+The main objective of this project is to design the sensor network for data collection and data transmission
+to a database. The external design will be done in the form of design diagrams, in our case 2 diagrams that
+covers the 2 main aspects of the sensor network firmware, the networking and data collection firmware. \\
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[keepaspectratio, scale=0.4]{
+        ../initial-design-proposal/content/design/mesh-network.png
+    }
+    \caption{Networking Control Flow Diagram}
+    \label{fig:networking-flow}
+\end{figure}
+\section{Networking Firmware}
+The networking firmware is done in the form of a control flow diagram, which outlines the flow and 
+loop of the networking logic which can be represented as a state machine that a control flow diagram is 
+great at representing. See diagram~\ref{fig:networking-flow}. \\
+\\
+The network firmware is intended to be run on all the nodes in the sensor network upon startup, and will be 
+responsible for the following tasks:
+\begin{itemize}
+    \item
+        \textbf{Mesh Network Creation}: On node startup it will attempt to connect to an existing mesh
+        network, or create a new mesh network if none exist and designate itself as the root node.
+    \item
+        \textbf{Connection to the Internet}: The root node will attempt to connect to the Internet where
+        it can send the data collected from the network to the cloud database.
+    \item
+        \textbf{Connecting to the mesh network}: All residual nodes will attempt to connect to the mesh 
+        network through connecting to an intermediate parent node if available or to the root node if
+        none exist, and signal strength is stronger than any available intermediate nodes.
+    \item
+        \textbf{Update routing table}: On successful connection to the mesh network, all connected nodes
+        will update its routing table based on the network information packet received upon changes to the
+        mesh network.
+\end{itemize}
+Most of the heavy lifting of routing table updates to the hardware machine code interaction has been covered 
+by the networking library as well as the hardware specific drivers used in the firmware so the system design 
+here for the networking part focuses only on the higher level logic that dictates the flow of the network,
+especially the logic of how the network connection is to be established by each node in an arbitrary tree 
+network topology.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[keepaspectratio, scale=0.4]{
+        ../initial-design-proposal/content/design/sensor-node-seq.png
+    }
+    \caption{Data Collection Sequence Diagram}
+    \label{fig:data-collection-seq}
+\end{figure}
+\section{Data Collection Firmware}
+The data collection firmware is done in the form of a sequence diagram, which outlines the sequence of the 
+data collection logic where a clear interaction between components in a given timeline can be visualized. 
+See diagram~\ref{fig:data-collection-seq}. \\
+\\
+Same as the networking firmware, the data collection firmware is intended to be run on all the nodes in the 
+sensor network. The interaction of mesh network connection at the top of the timeline is there as to show
+continuation of the firmware logic from the networking side. The data collection firmware will be 
+responsible for the following tasks:
+\begin{itemize}
+    \item
+        \textbf{Timer Initialization}: Each node will initialize its own timer after receiving a data packet
+        from the network to synchronize the wall clock time of each node and setup the timer trigger to the
+        received data collection to ensure the proper timing of data collection.
+    \item
+        \textbf{Sensor Initialization}: Each node will initialize its own sensor packages and proceed with
+        calibration to ensure the data collected meets the accuracy requirements of the project's user 
+        acceptance criteria.
+    \item
+        \textbf{Data Collection}: Running in an infinite loop, each node will read from its sensor package
+        upon the data collection timer triggers depending on the value set during the synchronization
+        phase during startup.
+    \item
+        \textbf{Data Packaging}: To ensure we use the minimal amount of network bandwidth while decreasing
+        the amount of times data is sent over the network, each node will package the data collected into
+        a fixed format, likely a JSON formatted string that can be sent over the network once for each 
+        data collection round instead of once for each sensor that was read from.
+    \item
+        \textbf{Data Transmission}: If the node is not a root node, it will send its data packet to its
+        connected parent node in the tree in order for all data packets to cascade up the tree to the 
+        designated root node. When all packets have been received by the root, it will proceed with 
+        transmitting the data over the internet if connected to the cloud database.
+\end{itemize}
+The calibration process for the sensor will be carried out in a generalized fashion, where each sensor
+will attempt to read from mediums it is responsible for, but with a known value. For example, the soil 
+moisture sensor will read soil moisture from soil of $0\%, 25\%, 50\%, 75\%$ and $100\%$ moisture, where
+the analog value of the sensor will then be used to fit a linear function to use as the calibration mapping
+function for the sensor. This process will be used for all sensors that will be used in the project, but
+the only difference that might happen is if the analog reading forms a non-linear trend, in which case
+the mapping function will possibly be quadratic or cubic, based upon the observations of the data
+\parencite{aringo_development_2022}. \\
+
+The data transmission sequence diagram here does not show the flow of how the sensor is actually interacting
+with the microcontroller in a detailed fashion due to the fact we will be using the hardware drivers of the
+sensors that has been written and provided by the manufacturers as open source libraries, which obscures
+the underlying hardware to hardware firmware implementation, therefore allowing us to focus on the larger
+picture of modelling the important interaction that is required of us in order to meet the project 
+requirements.

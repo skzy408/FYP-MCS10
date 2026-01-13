@@ -1,0 +1,84 @@
+\section*{Software Specification}
+\begin{longtable}
+    {
+    |>{\centering\arraybackslash}m{0.35\textwidth}
+    |>{\centering\arraybackslash}m{0.35\textwidth}
+    |
+    }
+    \hline
+    \textbf{System} & 
+    \textbf{Software} \\
+    \hline
+    \endfirsthead
+    \textbf{Operating System} & 
+    Windows \\
+    \hline
+    \textbf{Programming Language} & 
+    C/C++ \\
+    \hline
+    \textbf{Version Control} & 
+    Git \\
+    \hline
+    \textbf{Bug Tracking} &
+    Github \\
+    \hline
+    \textbf{Software Libraries} & 
+    ESP8266/ESP32 \\
+    \hline
+    \textbf{Database} & 
+    Firebase Realtime Database / Firestore \\
+    \hline
+    \textbf{Integrated Development Environment (IDE)} & 
+    Visual Studio Code(VSCode) \\
+    \hline
+    \textbf{Documentation Storage} &
+    Google Drive \\
+    \hline
+\end{longtable}
+
+\subsection*{Operating System}
+Windows is chosen for the operating system sd it provides a familiar
+environment to all team members.ALl of our team members uses Windows, hence it is easier for us to stick with
+Windows and not having to waste any time and effort in learning new operating systems.According to an article by
+thinglabs (2024), Windows provides scalability and flexibility to accommodate a wide range of devices and scenarios,
+simplifying the overall workflow \parencite{bailey2024windows}. \\
+
+\subsection*{Programming Language}
+C/C++ are essential for microcontroller programming due to their high
+efficiency and close interaction with hardware, making them suitable for developing real-time sensor interfaces and
+implementing optimized algorithms for wireless communication \parencite{kohli2023microcontroller}.They are also supported
+by popular microcontroller platforms such as Arduino. \\
+
+\subsection*{Version Control}
+Given the varying schedules of our team members, working collaboratively in
+real-time is challenging.However, using Git enables each member to work on different parts of the project
+simultaneously without interfering with each other's work.Git also integrates well with popular cloud platforms,
+providing a centralized location for managing the codebase, enabling continuous integration (CI) and versioned
+backups. \\
+
+\subsection*{Bug Tracking}
+Github when paired with a local git client is a great tool for bug tracking especially with Github's 
+issue tracker and web based pull request review delegation, allowing a more collaboration and clear 
+development cycle. \\
+
+\subsection*{Software Libraries}
+These libraries are useful in providing functions for establishing
+and managing connections, leveraging their integrated Wi-Fi and Bluetooth capabilities.In addition to being
+cost-effective, they are designed to optimize power consumption, thus enabling the development of energy-efficient
+IoT systems that are ideal for long-term, real-time monitoring applications \parencite{hercog2023design}. \\
+
+\subsection*{Database}
+These databases can synchronize data instantly between
+connected devices, critical for real-time monitoring of environmental factors like soil moisture and temperature,
+ensuring that data from the field is available to the system immediately.Firebase also offers robust security rules
+to ensure that only authorized systems or individuals can view or modify specific types of data. \\
+
+\subsection*{Integrated Development Environment (IDE)}
+VSCode is a lightweight yet
+powerful IDE that provides excellent support for embedded development, especially with PlatformIO and Arduino
+extensions for ESP8266/ESP32 programming.Its familiarity among our team members, combined with the integrated
+version control of Git, makes it an ideal choice for IoT development. \\
+
+\subsection*{Documentation Storage}
+Google Drive is used to store documentation for the project just for its versatility in integrating with
+the document services by google that enables cloud concurrent collaboration on documents.

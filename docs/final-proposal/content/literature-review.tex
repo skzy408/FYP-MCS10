@@ -1,0 +1,386 @@
+\chapter{Literature Review}
+This sections of the literature review are broken down as follows:
+\begin{itemize}
+    \item \textbf{Background Material}: Additional context for understanding the project.
+    \item \textbf{Rationale}: Design rationale for decisions made for the project.
+    \item \textbf{Related Materials}: Analysis on relevant research and tools for the project.
+    \item \textbf{Evaluation}: Assessment and justification of selected materials.
+    \item \textbf{Conclusion}: Summary of literature review findings and selected materials.
+\end{itemize}
+
+\section{Background Material}
+With modernised agriculture taking the field, the progress to transition into precision agriculture 
+becomes an ideal goal for the field of agriculture. Precision agriculture is one of the revolutions 
+in agriculture that involve better management of farm resources by performing the right operation at 
+the right moment \parencite{MULLA2013358}. With a large data sample size, it allows for the improvement 
+of agriculture resource usage, crop production and quality \parencite{MULLA2013358}. Precision agriculture 
+has become a large priority in the field of agriculture as the global demand for food has grown increasingly, 
+expected to increase by 35\% to 56\% between 2010 and 2050 \parencite{vanDijkMichiel2021Amop}. Which could potentially 
+add on to the ongoing global hunger crisis the world still faces till this day. \\
+
+With the additional challenge of environmental changes, volatile weather patterns and climate change 
+becomes a huge problem for agriculture. Climate change causes large volumes of precipitation that causes 
+soil erosion \parencite{duulatov2019projected}.
+The project details an effort in precision agriculture with the use of Internet of Things(IoT) as a point of 
+interest. With the use of IoT, resource usage optimization, waste reduction and enhancement in crop yields 
+could be achieved. Existing monitoring systems have been integrated which can be used for analysis to give a 
+general approach and set of limitations to attempt to mitigate in order to develop an efficient monitoring 
+system for farmland which will play a core role in assisting farmers to address these obstacles by providing 
+real-time feedback over a large span of land, allowing for quick decision making and countermeasures to mitigate losses.
+
+\section{Rationale}
+The main target of the project is to develop a sensor network capable of collecting vital data 
+about soil and crops and storing the data into a dedicated database, enabling a faster and efficient 
+process for monitoring. The system's essential functionalities would be collecting relevant data from 
+the farmland, transmitting the collected data through a network of sensors where it can be stored into 
+a database, ready for data processing, with the integration of Arduino IDE. \\
+
+The intended design of the system would include several key features that aim to provide value to farmers. 
+Below, each design rationale is listed and justified:
+\subsubsection{Energy-Efficient System for Off-Grid}
+A power-friendly system allows for constant operation in environmental locations where 
+access to power is limited or unavailable. By designing the system to function with minimal 
+energy consumption, it can easily rely on alternative power sources such as solar or battery 
+power. Regardless of location, even regions with lack of infrastructure, allows for the deployment 
+of the system to carry out consistent monitoring operations.
+
+\subsubsection{Ease of Installation}
+The sensor network will adapt to an easy installation which could be beneficial to farmers 
+who may lack technical knowledge. The system will feature sensors that can be easily set up 
+with microcontroller documentation to simplify the installation process. This feature can 
+ensure farmers can quickly set up the network and begin monitoring, beneficial for environments 
+where time and labour resources are limited.
+
+\subsubsection{Low Latency Communication Protocol}
+To reflect a real-time data transmission, a low-latency communication ensures that collected 
+data reaches the main node quickly. Fast data transmission is ideal for effective farmland 
+monitoring to allow for immediate response and analysis. This would also allow for countermeasures 
+to issues that may require immediate attention to mitigate losses, such as plant diseases.
+
+\subsubsection{Synchronised Data Collection}
+Synchronised data collection ensures all data stored in the database is from the same 
+time interval, providing a comprehensive information of the farmland. Utilising a logical 
+clock synchronisation protocol, sensor nodes can operate on a coordinated schedule, 
+ensuring a fixed data sample size that can be used for processing to present insightful information to farmers.
+
+\subsubsection{Greedy Data Transmission Algorithm}
+To reflect a low energy consumption and cost, integrating a greedy data transmission algorithm 
+into the system would be ideal. A handful of sensor nodes that will identify as anchor nodes 
+will determine their localisation in the network that connects to the central node. Using a 
+greedy algorithm, other sensor nodes will aim to pass their data towards the anchor nodes as 
+quickly as possible. Although inefficient, it allows for versatility as the position of nodes 
+can easily be altered without worrying about the network latency as it will not be fixed. Nodes 
+minimise the time it spends being active, sending data as soon as it becomes available and returning 
+to a low-power state.
+
+\section{Related Materials}
+\subsubsection{Microcontrollers}
+The table below details the information of different microcontroller that support Arduino IDE.
+%TC:ignore
+\begin{longtable}
+    {
+    |>{\centering\arraybackslash}m{0.18\textwidth}
+    |>{\centering\arraybackslash}m{0.16\textwidth}
+    |>{\centering\arraybackslash}m{0.16\textwidth}
+    |>{\centering\arraybackslash}m{0.16\textwidth}
+    |>{\centering\arraybackslash}m{0.16\textwidth}
+    |
+    }
+    \hline
+    \textbf{Microcontroller} &
+    \textbf{ESP32} &
+    \textbf{ESP8266} &
+    \textbf{ATmega128A} &
+    \textbf{ATmega328P} \\
+    \hline
+    \endfirsthead
+    \raggedright\fontsize{10.5}{12}\textbf{CPU} &
+    Dual, 160 MHz &
+    Single, 80 MHz &
+    Dual, 16MHz &
+    Dual, 16 MHz \\
+    \hline
+    \raggedright\fontsize{10.5}{12}\textbf{GPIO} &
+    34 &
+    17 &
+    53 &
+    23 \\
+    \hline
+    \raggedright\fontsize{10.5}{12}\textbf{ADC} &
+    12-bit &
+    10-bit &
+    10-bit &
+    10-bit \\
+    \hline
+    \raggedright\fontsize{10.5}{12}\textbf{Working Temperature} &
+    -40ºC to 125ºC &
+    -40ºC to 125ºC &
+    -55°C to 125°C &
+    -40°C to 125°C \\
+    \hline
+    \raggedright\fontsize{10.5}{12}\textbf{Connectivity} &
+    WiFi + Bluetooth &
+    WiFi &
+    Serial &
+    Serial \\
+    \hline
+    \raggedright\fontsize{10.5}{12}\textbf{Operating Power} &
+    2.2 - 3.6V &
+    3.3 - 3.6V &
+    2.7 - 5.5V &
+    2.7 - 5.5V \\
+    \hline
+    \raggedright\fontsize{10.5}{12}\textbf{Price} &
+    \$6 - \$12 &
+    \$3 - \$6 &
+    \$6 - \$7 &
+    \$2 - \$5 \\
+    \hline
+    \caption{Technical specifications for Arduino supported microcontroller \parencite{PereiraGilroyP.2023ISDI, Cameron2021, Santos_2022, LIQIANG2011558}}
+    \label{table:microcontrollers}
+\end{longtable}
+%TC:endignore
+
+After reviewing research papers and looking for viable microcontroller online, 
+we can see that the ESP32 may be the best choice out of the others. With its high 
+frequency and dual core CPU, it allows for faster computation timing. Although the 
+working temperature range for it is smaller than the ATmega128A, we can safely say 
+that plants are unable to grow in temperatures lower than 0°C, meaning the lower limit 
+of the working temperature does not affect the functionality of the system. With its additional 
+connectivity to WiFi and Bluetooth enables further improvement to the system in the future with 
+mobile integration and ease of installation. The ATmega128A is a strong contender as it has a GPIO 
+of 53, enabling for more input/output channels at a time in comparison to the ESP32.
+
+\newpage
+\subsubsection{Moisture Sensors}
+The table below details the technical specifications for moisture sensors.
+%TC:ignore
+\begin{longtable}
+    {
+    |>{\centering\arraybackslash}m{0.18\textwidth}
+    |>{\centering\arraybackslash}m{0.16\textwidth}
+    |>{\centering\arraybackslash}m{0.16\textwidth}
+    |
+    }
+    \hline
+    \textbf{Sensor Type} &
+    \textbf{Capacitive} &
+    \textbf{Resistive} \\
+    \hline
+    \endfirsthead
+    \raggedright\fontsize{10.5}{12}\textbf{Operating Voltage} &
+    3.3 to 5.5V &
+    5V \\
+    \hline
+    \raggedright\fontsize{10.5}{12}\textbf{Operating Current} &
+    $<$ 5mA &
+    $<$ 20 mA \\
+    \hline
+    \raggedright\fontsize{10.5}{12}\textbf{Interface} &
+    Analog &
+    Analog \\
+    \hline
+    \caption{Technical specifications for both types of moisture sensors \parencite{LME_2023, techZeero_2024}}
+    \label{table:moisture-sensors}
+\end{longtable}
+%TC:endignore
+With only two types of moisture sensors available, we can analyse the specifications of each type to 
+see and see their differences. The capacitive allows for a lower operating voltage whereas the resistive 
+has a constant operating voltage. The capacitive moisture sensor has a lower operating current which allows 
+for lesser power consumption in comparison to the resistive moisture sensor. Based on this, it is evident 
+that a capacitive moisture sensor is a more power-efficient option than its alternative.
+
+\subsubsection{Temperature and Humidity Sensors}
+The table below details the technical specifications for temperature and humidity sensors.
+%TC:ignore
+\begin{longtable}
+    {
+    |>{\centering\arraybackslash}m{0.18\textwidth}
+    |>{\centering\arraybackslash}m{0.16\textwidth}
+    |>{\centering\arraybackslash}m{0.16\textwidth}
+    |>{\centering\arraybackslash}m{0.16\textwidth}
+    |>{\centering\arraybackslash}m{0.16\textwidth}
+    |
+    }
+    \hline
+    \textbf{Sensor Model} &
+    \textbf{DHT11} &
+    \textbf{DHT22} &
+    \textbf{SHT71} &
+    \textbf{SHT85} \\
+    \hline
+    \endfirsthead
+    \raggedright\fontsize{10.5}{12}\textbf{Operating Voltage} &
+    3 - 5V &
+    3 - 5V &
+    2.4 - 5.5V &
+    2.15 - 5.5V \\
+    \hline
+    \raggedright\fontsize{10.5}{12}\textbf{Operating Current} &
+    2.5mA &
+    2.5mA &
+    1000 uA &
+    28 uA \\
+    \hline
+    \raggedright\fontsize{10.5}{12}\textbf{Temperature Range} &
+    0 - 50°C &
+    -40 to 80°C &
+    -40 to 125°C &
+    -40 to 125°C \\
+    \hline
+    \raggedright\fontsize{10.5}{12}\textbf{Humidity Range} &
+    20 - 80\% &
+    0 - 100\% &
+    0 - 100\% &
+    0 - 100\% \\
+    \hline
+    \raggedright\fontsize{10.5}{12}\textbf{Accuracy} &
+    2°C \& 5\% &
+    0.5°C \& 2-5\% &
+    0.4°C \& 3\% &
+    0.1°C \& 1.5\% \\
+    \hline
+    \raggedright\fontsize{10.5}{12}\textbf{Response} &
+    1s &
+    2s &
+    5 - 8s &
+    5 - 8s \\
+    \hline
+    \caption{Technical specifications for sensors capable of detecting humidity and temperature \parencite{LME_2022, Sensirion_SHT71, Sensirion_SHT85}}
+    \label{table:temperature-humidity-sensors}
+\end{longtable}
+%TC:endignore
+Humidity and temperature sensors can come separately, however it could be more beneficial to 
+gather more types of data. The listed sensors above are capable of detecting temperature and 
+humidity levels, allowing for a more compact sensor to gather more information. The DHT11 has 
+a smaller temperature and humidity range, which makes it the least viable option. The SHT85 is 
+a successor model of the SHT71~\cite{Sensirion_SHT85} where it has improved specifications and accuracy in 
+comparison to the latter. In the final comparison, it will be a choice between the DHT22 and the 
+SHT85 for the project, which will be discussed in the evaluation section.
+
+\subsubsection{Localisation Algorithms}
+For an overview on the possible algorithms we could use for our network communication protocol, 
+~\cite{jsan6040024} dives into a deep understanding on the analysis of different localization algorithms 
+for Wireless Sensor Network (WSN). Centralised algorithms focus on a central sensor node to compute 
+information of other sensor nodes within the system whereas distributed algorithms work in the reverse 
+order, where individual nodes calculate their position based on their distance to anchor nodes. These 
+algorithms can be subdivided into range-free and range-based techniques where range-based has a higher 
+accuracy in calculations whereas the latter rely on geometric calculations, making them more energy-efficient 
+with the cost of accuracy. \\
+
+The study~\cite{IZADDOOST2020387} also researches on energy-efficient data transmission methods that can 
+prove beneficial to the project. Communication algorithms include next hop, opportunistic and clustering 
+techniques to transmit data to a central node. \\
+\\
+\textbf{\large{Next Hop Forwarding}} \\
+In comparison to greedy algorithms, such as traditional methods like Dijkastra's algorithm, 
+next hop forwarding calculates the number of hops to the central node with the number of hops 
+and location of nearby nodes. Successor algorithm of this technique is the DV-hop 
+which is a distributed algorithm \parencite{jsan6040024}. Calculations are made to find the average distance per hop it 
+will take where the value is used to estimate their position within the network \parencite{NiculescuDragos2003DBPi}. 
+From there the route selected to transmit data is determined by choosing the lowest number of hops. \\
+\\
+\textbf{\large{Priority Routing}} \\
+Priority routing involves the importance of data being transmitted throughout the network. 
+High priority data is transmitted through the shortest path within the network whereas lower 
+priority data use longer paths \parencite{ding2019delay}. This enables important data to reach the 
+central node for important processing. This algorithm helps with balancing loads on individual 
+nodes and reduces power consumption on the shortest path within the network.\\
+\\
+\textbf{\large{Geographic Routing}} \\
+In comparison to next hop forwarding, geographic routing delivers data to the central 
+node based on the distance and power level of the neighbouring sensor node towards the 
+central node. Neighbouring sensor nodes with the shortest distance will receive the data 
+where it carries forward until it reaches its destination, while balancing the energy 
+level of its neighbouring nodes for energy efficiency \parencite{yu2001geographical}.\\
+\\
+\textbf{\large{Opportunistic Routing}} \\
+Similar to next hop forwarding, opportunistic routing looks for the best node to transmit 
+its data towards to reach the central node. Using the distance of each hop and the average 
+distance per hop to reach the central node, opportunistic routing chooses the hop to the 
+next node that covers a longer distance than the average distance of a hop to reach the 
+central node faster \parencite{biswas2004opportunistic}.\\
+\\
+\textbf{\large{Clustering Technique}} \\
+Another approach to transmission of data is to dedicate groups of nodes into a 
+cluster of nodes. Nodes within the cluster dedicate a single node as the cluster 
+head node where it is responsible for collecting the data from other nodes within 
+the cluster and transmitting it to the central node of the system or to other cluster head nodes which will 
+eventually transmit it to the central node \parencite{heinzelman2000energy, 4394931}.\\
+
+\section{Evaluation}
+In the process of designing the sensor network, hardware and algorithm was selected 
+to meet the design rationale such as energy efficiency and low latency communication. 
+Data accuracy is another major aspect to consider when evaluating the outlined choices. 
+This section evaluates the choices made for each subsection reviewed in the previous 
+section and justifies the viability for the system. 
+
+\subsubsection{Microcontrollers}
+We have chosen to go with the ESP32 due to its dual core CPU and high frequency for 
+efficient multitasking such as data acquisition and transmission performed in real-time. 
+Its contender the ATmega128A does offer a higher GPIO count, however is overshadowed by 
+the ESP32's additional functionalities such as its connectivity to WiFi and Bluetooth, 
+enabling scalability in the system and integration of future improvements such as mobile 
+integration. The operating power for the ESP32 is also ideal to meet low power consumption 
+as we have decided to go for a power efficient system. Additionally~\cite{Cameron2021} has ran 
+tests to see its processing power between the ESP32 and ATmega128A, where ESP32 is far more 
+capable thanks to its CPU power.
+
+\subsubsection{Moisture Sensors}
+With only two choices for moisture sensors, we have decided to use the capacitive model 
+as it allows for a lower operating current, meeting with our design rationale of power 
+efficiency. Although the capacitive model is slightly more expensive, we have decided 
+that it would be worth the investment for a power efficient sensor.
+
+\subsubsection{Temperature and Humidity Sensors}
+Between the SHT85 and the DHT22, we have decided to use the DHT22 for this project. 
+Although the performance for the sensor pales in comparison to the SHT85, the price 
+for a singular SHT85 costs over 3 times more than the DHT22. Selecting the DHT22 
+would be a better alternative as the project is run on a fixed budget. We would like 
+to test the scalability of our system, hence choosing a cheaper option that still works 
+well would allow us to purchase more in quantity to allow us to have a bigger sample 
+size test for the project.
+
+\subsubsection{Communication Algorithms}
+After evaluation on a variety of algorithms, the clustering technique was chosen for 
+this project. As it was more aligned with the library of the selected microcontroller 
+used, it allows for easy implementation and does have its advantages for this project. \\
+
+Energy efficiency is a design rationale for our project and clustering allows other 
+nodes within the cluster to only communicate with the cluster head, reducing power 
+consumption on individual nodes.With a dual CPU for multitasking, the head cluster node 
+can perform data aggregation to clean data collected from within the cluster. The data 
+aggregation will reduce network overheads and minimise redundant data that the system may 
+not require. \\
+
+With clustering technique, it allows for easy installation as the network is able 
+to adapt to new nodes added into the system. Load can be distributed evenly and 
+allows for scalability of the system where new clusters can be formed to balance 
+the load of the system.
+
+\section{Conclusion}
+The design for the sensor network adds as a factor to help the team 
+to select suitable resources that address the team's design rationale 
+and project objectives effectively. The literature review on related 
+studies and research has assisted in establishing a solid foundation and 
+understanding on the development of an IoT system aimed towards optimisation. 
+Most of the research papers reviewed have a common theme of power efficiency 
+which gives the team a large pool of options when it comes to selecting the 
+tools and resources for the project. \\
+
+The ESP32 was ultimately the best choice with an operating range that is 
+capable of integrating the capacitive moisture sensors and the DHT22 sensors 
+at a low power cost. With a large analysis on different energy efficient 
+data transmission methods analyzed, even in an ad-hoc environment, energy 
+efficient data transmission is still possible to integrate within the system. 
+With a clustering technique, we are able to easily incorporate new nodes where 
+new groups of cluster nodes can be easily created within the network. \\
+
+This project demonstrates a practical approach to developing a monitoring 
+system capable of deployment in any environmental setting. The design 
+rationale of the system has been met with the chosen resource and techniques, 
+enabling for future improvement towards the system. The system will be designed 
+to make an effective and scalable effort towards the needs of precision 
+agriculture, ensuring farmers are well-equipped with real-time data analysis 
+of their farmland and optimizing resource management and food productivity, 
+as an enhancement towards agriculture.

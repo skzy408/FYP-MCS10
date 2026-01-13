@@ -1,0 +1,93 @@
+\chapter{Project Methodology}
+\section{Project Toolset}
+The development of the project will involve the use of multiple tools by developers for coordination and 
+implementation. The project itself will also require the use of hardware as well as software tools 
+especially programming languages to fulfill the project's requirements. 
+
+\subsection{Development Environment}
+This section outlines all the tools used in the development environment of the project by the team:
+\begin{itemize}
+    \item
+        \textbf{Visual Studio Code}: This IDE is used due to its highly customizable environment to suit the
+        needs of each developer and the project.
+    \item
+        \textbf{Windows}: This is the operating system used by all the team members, and a common ground 
+        where the project do not have to be compiled by different operating systems, reducing the potential 
+        of errors due to the discrepancy in the compilation process by different operating systems.
+    \item
+        \textbf{Git}: This version control software is used for its versatility and it is a common tool used 
+        by developers around the world, which means it has a wide range of support on issues regarding the
+        tool, so debugging will be easier than other obscure tools.
+    \item
+        \textbf{Github}: This cloud-based service is used for its wide range of developer support features 
+        especially the pull request and issue tracker that integrates with Git to form a development 
+        workflow that allows developers to develop on the same code base without interfering with each 
+        other's work.
+\end{itemize}
+
+\subsection{Project Hardware}
+This section outlines all the hardware to be used in the project to fulfill the project's requirements:
+\begin{itemize}
+    \item
+        \textbf{ESP32 Development Board}: This is the development board selected after careful consideration 
+        of the project's requirements, which will be used as the main computer for the sensor node. The 
+        selection was done by comparing the cost to the performance of the SOC(System on Chip) and the
+        compatibility with the project's requirements. One thing of note is that the ESP32 development
+        board runs on $3.3 - 5V$ which is providable by batteries which coincides with the project's
+        requirements.
+    \item
+        \textbf{Capacitive Soil Moisture Sensor}: This soil moisture sensor type was the selection after
+        considering the cost and life span of the sensor due to the sensor being subjected to soil, where
+        corrosion will take place, and this sensor type is resistant to it and is accurate compared to
+        similarly priced alternatives.
+    \item
+        \textbf{DHT22 Sensor}: This would be our choice of temperature and humidity sensor after considering
+        its relatively low cost to accuracy ratio. There are other much accurate sensors available, such as
+        the SHT85 sensor, but the cost far outweighs the accuracy it provides, which is why we opted for
+        the DHT22, to significantly lower the project cost while maintaining a relatively accurate level of
+        reading.
+\end{itemize}
+
+\subsection{Project Software}
+This section outlines all the software to be used in the project to fulfill the project's requirements:
+\begin{itemize}
+    \item
+        \textbf{C/C++}: This is the programming language used by the project to implement the project's 
+        requirements, as the libraries and languages supported by the hardware is C/C++.
+    \item
+        \textbf{ESP Libraries}: These are the libraries that are written to be run on ESP SOCs to cover
+        the networking firmware to utilize the Wi-Fi functionality of the ESPs.
+    \item
+        \textbf{Firebase Realtime database}: This is a cloud-based database service provided by Google
+        which can be utilized for its realtime database functionality which enables the realtime data
+        storage of the project's data to fulfill the project's requirements.
+    \item
+        \textbf{Sensor Libraries}: This part does not mention the details of what libraries will be used,
+        but only the category of the library as each sensor will have its own supporting libraries to 
+        be able to enable the microcontroller to interface with the sensors. So the libraries are 
+        categorized under this umbrella category to show that the project will have multiple sensors and
+        thus multiple libraries.
+\end{itemize}
+
+\subsection{Algorithms}
+This project itself does not actually utilize any algorithms for but rather it uses a tree data structure.
+\cite{espressif_esp-wifi-mesh_nodate} provides a detailed description on the implementation of the mesh 
+topology using the Wi-Fi protocol in the ESP libraries that mentions the use of a tree data structure. \\
+
+Other than this, not an algorithm but an equation type, a linear regression is used to determine the 
+mapping function for the calibration of the sensors that has a linear data set. This calibration model
+will be custom to each sensor and will be used only during the calibration phase of the hardware startup
+process, see diagram~\ref{fig:data-collection-seq} for the startup sequence calibration interaction.
+
+\section{Project Integration}
+When it comes to the integration of the project, we start by looking at the development process that leads
+to the integration step. We develop the project into 2 main parts, the sensor node hardware, and the 
+firmware. Referring to the project schedule, we intend to complete the hardware first and then the
+firmware, so we have a platform to run the firmware on. The firmware is further split into the networking
+and data collection segments, which the networking part will first be integrated into the hardware to
+complete the mesh network part of the requirements, from which we can then proceed with integrating the 
+data collection part of the project to complete the project requirements. So in short, we plan to first
+integrate all hardware components to form a platform where the firmware is able to run, only then the
+firmware will be integrated to complete the sensor node. Finally, the final step would to then integrate 
+the use of the database for data storage only when every integrated components up to this point are done 
+and tested.

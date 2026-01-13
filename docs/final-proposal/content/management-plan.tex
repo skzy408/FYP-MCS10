@@ -1,0 +1,410 @@
+\chapter{Management Plan}
+\section{Project Overview}
+The project revolves around the main objective of having an IOT based Sensor Network for data collection
+and data transmission to a database for analysis, which will require multiple activities to be completed
+in order to complete the project successfully. Below will be the major activities and thus our major 
+milestones of the project in chronological order of expected completion.
+
+\subsection{Milestones}
+\begin{enumerate}
+    \item
+        \textbf{Requirement Analysis}: Identify the main functional and non-functional requirements for
+        the project, and provide categorization and prioritization.
+    \item 
+        \textbf{System Design}: Design the architecture, hardware and supporting firmware of the sensor
+        network.
+    \item
+        \textbf{Hardware Implementation}: Development and implement the hardware for the sensor network.
+    \item
+        \textbf{Firmware Implementation}: Development and implement the firmware for the sensor network.
+    \item
+        \textbf{Integration Testing and Validation}: Integration of the sensor network and supporting
+        firmware and do further debugging and validation, then finally deployment test.
+\end{enumerate}
+
+\section{Project Scope}
+The project scope outlines the boundaries and deliverables for the project, defining essential requirements
+necessary for a correct implementation. This section includes a comprehensive list of project function
+and non-functional requirements that the project must fulfill that is then analyzed and formed into a 
+\hyperref[fig:rtm]{Requirement Traceability Matrix (RTM)} as part of our requirement analysis as mentioned in
+the overview. 
+
+\subsection{In-Scope}
+The following components are to be included within the scope of the project:
+\begin{itemize}
+    \item 
+        \textbf{Sensor Network Development}: Implementation of an efficient and redundant wireless sensor 
+        network based on a tree mesh topology using the Wi-Fi protocol as the main carrier of sensors for 
+        required crop related data collection.
+    \item
+        \textbf{Data collection and transmission}: Creation of a reliable communication protocol for 
+        real-time data transmission of data collected from sensors on a timely basis to a centralized 
+        data sink.
+    \item
+        \textbf{Online Database}: Design and implementation of an online database where the sensor network 
+        can connect to for persistent data storage and further analysis by a data analysis team.
+    \item
+        \textbf{Simple GUI for Data Visualization}: Design and implementation of a simple graphical user
+        interface (GUI) for data visualization of sensor data as collected on the database from the sensor
+        network.
+\end{itemize}
+
+\subsection{Out-of-Scope}
+The following components are to be excluded from the scope of the project:
+\begin{itemize}
+    \item
+        \textbf{Custom Hardware Development}: The project will not involve the design and manufacturing of
+        customized hardware, only commercially available hardware will be considered. The only custom part
+        is assembly of multiple hardware components into a single module per node in the sensor network.
+    \item
+        \textbf{Custom networking protocols}: The project will not involve the design and implementation of
+        custom networking protocols, as development of such protocols requires a significant amount of time
+        and resource that is not feasible for the team. Only open source protocols will be considered.
+    \item
+        \textbf{Data Analysis}: The team will not be responsible for data analysis on the collected sensor
+        data as it will be done by a data analysis team. We will only focus on the development of the 
+        collection, transmission, and visualization of said data.
+    \item
+        \textbf{Integration with External Systems}: The project will not involve the integration of external
+        systems, due to the fact that external systems usually requires a proprietary licenses and codes, 
+        which is not feasible for the team in terms of time and resources.
+\end{itemize}
+
+\subsection{Assumptions}
+The following assumptions have been made during the planning of this project:
+\begin{itemize}
+    \item 
+        \textbf{Availability of Suitable Sensors}: The team assumes that suitable sensors for the required
+        data collection are available off the shelves and is able to meet the technical requirements for
+        reliability and accuracy for the project.
+    \item
+        \textbf{Availability of Suitable Communication Protocols}: Given we let creation of a custom
+        communication protocol be out of scope, the team must assume there exist a preexisting communication
+        protocol framework that can be utilized for the scope of the project.
+    \item
+        \textbf{Access to Test Sites}: The team assumes that access to a suitable test site will granted
+        for the project in order to perform vital test activities for the completion of the project.
+    \item
+        \textbf{Stakeholder Participation}: The team although responsible for the project, does assume that
+        the stakeholders will participate in giving feedback on the progression of the project in order to
+        maintain correctness of the project in accordance with the project specification and stakeholder 
+        vision.
+\end{itemize}
+
+\subsection{Constraints}
+The project is subjected to these constraints either from the stakeholders or from the team:
+\begin{itemize}
+    \item
+        \textbf{Budget Constraints}: The project must adhere to the given budget given by the stakeholders.
+    \item
+        \textbf{Power Constraints}: The sensor network must be able to function properly under minimal power
+        consumption due to the fact that the sensor network is targeted towards off grid sections of land
+        where access to grid power is not available and must run off stored energy in the form of batteries.
+    \item
+        \textbf{Bandwidth Constraints}: The communication packets sent by each node in the network must 
+        adhere to the maximum bandwidth limited by the communication protocol used, which in our case is 
+        the Wi-Fi protocol in the form of a mesh network.
+\end{itemize}
+
+\subsection{User Acceptance Criteria}
+The following user acceptance criteria have been defined for the project in order to maintain an optimal
+user experience and correctness to project objectives:
+\begin{itemize}
+    \item
+        \textbf{Success Criteria}: The project must be completed successfully and meet all the requirements
+        as described in the project overview.
+    \item
+        \textbf{Data Accuracy}: The collected data must be within a $\pm 5\%$ error margin of the true value
+        to be within a $95\%$ confidence interval for the sensor which has no specified accuracy, as for
+        those with a specified accuracy in its datasheet, the readings must adhere to the accuracy.
+    \item
+        \textbf{Data Reliability}: The data must be collected and transmitted reliably and without any
+        errors or corruption. The packet loss ratio must be within a $5 - 10\%$ range to maintain the 
+        quality of service for a wireless sensor network\parencite{pundir_systematic_2021}.
+\end{itemize}
+
+\section{Project Organization}
+This section defines the structural framework and operational approach to guide the development and 
+implementation of the project. We will outline the chosen project life cycle model, and the specific roles
+and responsibility of each developers involved in the project, ensuring a clear understanding of the tasks
+and accountability for each phase of the development process for everyone involved. A well-structured 
+project organization is crucial for the success of the project by enabling efficient coordination between
+stakeholders and developers, and promotes effective resource allocation to meet project goals.
+
+\subsection{Process Model}
+The process model we have chosen after careful consideration of the project scopes is a hybrid model that
+combines the \textbf{Waterfall} and \textbf{Agile} models. The Waterfall model will be used during the 
+initial phases of the project, and the Agile model will be used in the later phases till completion of the
+project.\\
+
+The choice of the Waterfall model being used for the initial phase of the project is due to its sequential
+progression where the requirements are defined early on in the development life cycle, enabling the team
+to create a schedule and come up with a design for the overall application early on as well. This also 
+allows the team to come to a reasonable and more complete understanding of the project and its requirements
+than would be possible with the Agile model\parencite{sherman_chapter_2015}. \\
+
+Agile model was chosen for the later stages of the project instead of using the Water model throughout is
+just as a precaution to potential changes that might be voiced by the stakeholders in the future or 
+a possibility of risks that might affect the scope of the project down the line. The usage of Agile under
+these circumstances is due to the model's ability to respond quickly to changes without compromising on
+expectation or quality of the project, as well as the emphasize on constant stakeholder involvement where
+we can strive to maintain the correctness of the project\parencite{stojkovic_application_2021}.
+
+\subsection{Roles \& Responsibilities}
+The roles and responsibilities for each developer are as follows:
+\begin{itemize}
+    \item
+        \textbf{Chang Yi Zhong}: Technical Lead, System Architect, Quality Assurance Lead
+    \item
+        \textbf{Gerard Chong Woon Kai}: Firmware Developer, Hardware Engineer, Project Manager
+    \item
+        \textbf{Tnew Jing Yuan}: Firmware Developer, Hardware Engineer
+    \item
+        \textbf{Samantha Khoo Zhi Yen}: Firmware Developer, Hardware Engineer
+\end{itemize}
+The roles was given to each developer based on their expertise and experience. Looking at the project
+deliverables in the scope of the project, the technical lead will delegate responsibilities of the 
+deliverables to the team members and ensure that the deliverables are completed in a timely manner, given
+the technical lead will be the member with the most experience in the field of the project. The project 
+manager's responsibility in our case is to act as a liaison between the team members and the stakeholders
+and to ensure that the project documentation is completed on time and within budget. The quality assurance 
+lead will also be the technical lead as the technical lead will have the required knowledge and experience
+to ensure what metrics to check for quality of the deliverables. The role of developer and engineer is
+delegated to all members solely because every member is capable of working on the deliverables.
+
+\section{Management Process}
+\subsection{Risk Management}
+Risk management is crucial for identifying, analysing, and managing risks throughout a project's lifecycle.
+An effective risk management approach involves a systematic process comprising identification, analysis, 
+planning, monitoring, and review.
+\begin{enumerate}
+    \item 
+        \textbf{Risk Identification} \\
+        Risk identification aims to uncover potential risks that could impact the project's objectives, 
+        timeline, budget, or scope. This phase involves multiple methods to gather information and insights:
+        \begin{itemize}
+            \item
+                \textbf{Brainstorming} sessions are organized with our team, leveraging our collective 
+                experience to discuss potential risks related to the project.
+            \item
+                \textbf{Consulting} stakeholders allows our team to understand risks from their perspectives, 
+                ensuring that no critical concerns are overlooked.
+        \end{itemize}
+    \item
+        \textbf{Risk Analysis} \\
+        Risk Analysis focuses on assessing the likelihood and impact of each identified risk, helping to 
+        prioritize them effectively.
+        \begin{itemize}
+            \item 
+                \textbf{Qualitative analysis} involves rating risks based on their likelihood (e.g., low, 
+                medium, high) and potential impact (e.g., minor, moderate, major), allowing team members to 
+                gain a general sense of each risk's significance. 
+            \item
+                Where data is available, \textbf{quantitative analysis} can provide more precise estimates, 
+                using numerical data or models to understand potential impacts
+            \item
+                To facilitate prioritization, a \hyperref[fig:risk-matrix]{risk matrix} is used, mapping risks 
+                with likelihood on one axis and impact on the other. 
+        \end{itemize}
+    \item
+        \textbf{Risk Planning} \\
+        Risk planning is designed to formulate strategies for managing each identified risk. The goal is to 
+        either reduce the negative impacts of risks or take advantage of opportunities.
+        \begin{itemize}
+            \item 
+                \textbf{Risk mitigation} focuses on actions to decrease the likelihood or impact of a risk, 
+                like additional testing for technical issues
+            \item
+                \textbf{Risk avoidance} involves adjusting project plans to eliminate specific risks, such 
+                as opting for more reliable technologies.
+            \item
+                \textbf{Risk transfer} shifts certain risks to third parties, like purchasing insurance or 
+                outsourcing specific tasks.
+            \item
+                \textbf{Risk acceptance} is considered when a risk falls within acceptable levels, where 
+                contingencies are planned in case the risk materializes.
+        \end{itemize}
+    \item
+        \textbf{Risk Reporting \& Review} \\
+        Risk reporting and review plays a crucial role in keeping stakeholders informed and ensuring 
+        transparency in the risk management process.
+        \begin{itemize}
+            \item 
+                Regular \textbf{risk reports} are shared with stakeholders, outlining the status of major 
+                risks and how they are being managed. This keeps stakeholders aware of potential issues and 
+                enables them to provide input if necessary.
+            \item
+                A \textbf{post-project review} is conducted at the project's conclusion, where the team 
+                analyses the effectiveness of the risk management practices used. This review captures 
+                lessons learned, providing insights that can improve risk management approaches in future 
+                projects.
+        \end{itemize}
+\end{enumerate} 
+
+\subsection{Stakeholder Analysis \& Communication Plan}
+To employ stakeholder analysis, we identify stakeholders and determine how to best involve and communicate 
+with each of these stakeholder groups throughout. \\
+
+We utilized a \hyperref[fig:stakeholder-analysis]{stakeholder analysis table} and a 
+\hyperref[fig:management-matrix]{stakeholder management matrix} to provide a detailed overview of the key 
+individuals and groups involved in our project. These tools identify each stakeholder's level of interest, 
+impact, contributions, and potential risks, allowing for engagement strategies to ensure effective 
+communication and collaboration. By understanding these dynamics, our team can manage expectations, mitigate 
+risks, and ensure smooth progress throughout the project lifecycle.
+\begin{enumerate}
+    \item 
+        \textbf{Project Supervisor (High Interest, High Impact)} \\
+        Dr\. Fuad Noman provides us with guidance, expertise, and feedback throughout the project's 
+        lifecycle. He ensures that the project meets academic and research standards, offering critical 
+        insights into the technical and methodological aspects. 
+    \item
+        \textbf{Team A (High Interest, High Impact)} \\ 
+        Our team (MCS10) is responsible for designing and implementing the IoT-based sensor network for the 
+        IoT-Based Soil and Crop Monitoring System. Each member contributes unique skills and expertise, 
+        collaborating on tasks such as sensor integration, data collection, and system testing. 
+    \item
+        \textbf{Team B (Low Interest, Low Impact)} \\
+        Team B is responsible for the data analytics and visualization aspects of the IoT-Based Soil and 
+        Crop Monitoring System. Due to the requirements provided by Dr. Fuad Noman, the dependencies between 
+        Team A and Team B have been minimized, allowing both teams to work more independently. 
+    \item
+        \textbf{Monash University FIT3161/FIT3162 Teaching Team (High Interest, High Impact)} \\
+        The teaching team oversees the project's alignment with course requirements and learning outcomes. 
+        Their role includes assessing the project deliverables and providing academic support to ensure the 
+        project meets the standards set for final year projects.
+\end{enumerate}
+The \hyperref[fig:comm-matrix]{communication matrix} outlines the structured approach to information sharing and 
+collaboration among stakeholders involved in our project. This matrix specifies the reporting mechanisms, 
+frequency of communication, and formats for sharing updates, ensuring that all stakeholders are kept 
+informed of project developments. 
+
+\subsection{Monitoring \& Controlling Mechanisms}
+\textbf{\large{Monitoring of Project Progress against Planned Milestones}} \\
+Using our hybrid approach of combining Waterfall and Agile methodologies, our team has developed a 
+comprehensive monitoring and control plan, designed to track progress, maintain work quality, and ensure 
+thorough documentation and training throughout the project lifecycle. \\
+
+\textbf{Weekly progress meetings}, conducted on Zoom, play a critical role in reviewing our project's 
+progress. These meetings provide an opportunity for all team members to discuss completed tasks, upcoming 
+activities, challenges faced, and any potential delays. This regular communication helps to ensure that 
+issues are addressed promptly, and adjustments are made as needed to keep the project on track. \\
+
+In addition to the weekly progress meetings, our team also conducts \textbf{stakeholder update meetings}. 
+These meetings take place on a monthly basis or more frequently if necessary, ensuring that stakeholders are 
+kept informed about the project's progress, any adjustments to the plan, and emerging issues or opportunities. 
+The stakeholder update meetings serve as a platform for providing a broader view of the project's status, 
+discussing key milestones, and addressing feedback from stakeholders, which helps in aligning expectations 
+and maintaining transparent communication throughout the project lifecycle. \\
+
+Visualization tools like \textbf{Gantt charts} are employed to illustrate the overall project timeline and 
+the interdependencies between tasks. By updating these charts weekly, the team can clearly see their 
+progress against planned schedules and make informed decisions about task adjustments and resource 
+allocation. Additionally, \textbf{formal milestone reviews} are scheduled at the end of each major project 
+phase. These reviews help assess whether the deliverables meet the specified criteria and guide the project 
+team in refining their approach if needed. \\
+
+To measure performance, \textbf{performance metrics} are tracked throughout the project. This includes the 
+percentage of tasks completed against the planned schedule, effort variance — comparing actual time spent 
+on tasks to estimates — and budget variance, which tracks expenses against the planned budget to identify 
+any cost overruns. These metrics help our team to monitor progress accurately and ensure that any deviations 
+are addressed promptly, maintaining the project's trajectory toward successful completion. \\
+\\
+\textbf{\large{Review \& Audit Mechanisms}} \\
+To ensure high quality in project deliverables and maintain consistency and accountability, our project 
+employs a robust review and audit process. This process includes version control, quality assurance (QA), 
+proper documentation, and regular audits. \\
+
+\textbf{Version control} is managed using \textbf{Git}, which allows our team to track changes, manage code 
+repositories, and ensure all team members are working with the most up-to-date files. Branching strategies, 
+such as feature branches and bug-fix branches, are implemented to maintain a stable main branch, reducing 
+disruptions during development. Each team member is assigned their own individual branch, which will each 
+be reviewed before merging to the main branch. \\
+
+\textbf{Quality assurance} (QA) processes cover both software and hardware components. For software, this 
+includes peer code reviews, automated testing like unit and integration tests, and manual testing for 
+critical functions. Hardware components, such as sensors, are tested under different conditions to ensure 
+data collection is both reliable and accurate. Regular system test runs are conducted to verify the 
+smooth and accurate flow of data throughout the sensor network. Our Quality Assurance Lead (Yi Zhong) is 
+responsible for developing comprehensive testing strategies that encompass both software and hardware 
+components. This involves designing and implementing automated testing frameworks for unit and integration 
+tests, as well as creating detailed protocols for manual testing of critical functionalities. Additionally, 
+he oversees the planning and execution of regular system test runs to validate that data flows seamlessly 
+between the sensor network and analytics modules, ensuring that any potential issues are identified and 
+resolved promptly. \\
+
+\textbf{Documentation} is meticulously maintained throughout the project, covering design specifications, 
+code comments, review reports, etc. \textbf{Google Drive} is used to ensure documentation remains accessible 
+to all team members and is updated to reflect any changes, facilitating smooth future updates and 
+modifications. \\
+
+Audit mechanisms involve \textbf{monthly internal audits} of deliverables and code repositories, ensuring 
+that they align with project standards and best practices. \textbf{Code audits} focus on adherence to coding 
+standards, security practices, and consistent design patterns. At critical stages, such as after major 
+milestones, \textbf{external audits} and reviews are conducted by the project supervisor (Dr. Fuad Noman) to 
+gather feedback and enhance the project further. \\
+
+\textbf{Training and knowledge-sharing} activities are also integral to our project's development. These 
+include organizing training sessions for team members when new tools or technologies are introduced. 
+Additionally, knowledge-sharing sessions enable team members to present solutions to technical challenges 
+we have encountered, or share new findings on additional research papers we have reviewed. A shared 
+knowledge base is maintained, containing tutorials, best practices, and reference materials to support 
+continuous learning and development within our team.
+
+\section{Schedule \& Resource Requirements}
+\subsection{Schedule}
+Our IoT-Based Soil and Crop Monitoring System project is scheduled for the duration of August 2024 to April 
+2025 approximately. During the second semester of 2024, our team focused on project management documentation
+and planning. After our final examinations, our team will commence with the execution of our project, 
+starting with system design and development. \\
+
+In order to satisfy the project agreement, our main goals are the development of a low-latency wireless 
+communication protocol to ensure timely data transfer and a simple GUI for intuitive data visualization. 
+The system must support synchronized data collection based on configurable timer settings, storing data in 
+an online database with custom data packet structures. It should operate off-grid with low energy 
+consumption, and the timer frequency for data collection should be adjustable. The sensor network must 
+measure soil moisture, environmental temperature and humidity. \\
+
+Our project follows a structured timeline, detailing the activities and tasks necessary to fulfil the 
+project agreement. Our team has developed a Work Breakdown Structure (WBS) and Gantt chart to better 
+visualize the schedule of our project. \\
+\\
+\textbf{\large{Work Breakdown Structure (WBS)}} \\
+Adopting a hybrid approach that combines elements of both Waterfall and Agile methodologies, the 
+\hyperref[fig:wbs]{WBS} is divided into seven distinct phases: initiation, planning, analysis, design, execution, 
+testing, and closure. The four initial phases focus on project management and planning activities, while 
+the last three execution phases emphasize practical implementation. The detailed WBS, provided in the 
+appendix, serves as a valuable reference point for project management, helping the team track progress, 
+assign responsibilities, and estimate timelines for each deliverable. Additionally, the chart highlights 
+tasks that can be performed concurrently, such as software and hardware development. \\
+\\
+\textbf{\large{Gantt Chart}} \\
+A complementary \hyperref[fig:gantt-chart]{gantt chart} visually represents the project's schedule, covering the 
+timeline from August 2024 to April 2025. It outlines each task's start and end dates, illustrating the flow 
+of activities and the relationships between them. The Gantt chart includes task dependencies, ensuring that 
+critical tasks, such as the system design, are completed before subsequent activities like hardware 
+installation and software development commence. Identifying these dependencies helps the team recognize 
+critical paths and potential bottlenecks, making it easier to adjust plans as needed.
+
+\subsection{Resource Requirements}
+\textbf{\large{Number \& Roles of Personnel Required}} \\
+Our team is made of four dedicated members: Gerard (Project Manager), Yi Zhong (Technical and Quality 
+Assurance Lead), Jing Yuan and Samantha (Firmware Developers and Hardware Engineers). Each team member is 
+required to work for approximately 15-25 hours per week, depending on their roles and the specific needs 
+of the project phase. \\
+
+The project manager will act as the primary contact with stakeholders, manages project timelines and budgets, 
+and oversees the completion of project documentation. The quality assurance lead will develop testing 
+strategies and ensure that deliverables meet the project's quality standards through rigorous testing and 
+validation. The developers are responsible for assembling, configuring, and testing the hardware components, 
+ensuring seamless integration with the software to create a functional sensor network. When necessary, 
+project manager and quality assurance will aid with the technical development of our system as they are 
+both well-versed in the required knowledge and skills. In the appendix, we have included a table depicting 
+the number of \hyperref[fig:req-personnel]{required personnel per task}. \\
+\\
+\textbf{\large{Hardware Specifications}} \\
+Figure~\ref{fig:hardware-specs} in the Appendix shows our hardware specifications for our project. This 
+includes our choice of microcontroller, soil moisture sensor, and humidity and temperature sensor. \\
+\\
+\textbf{\large{Software Specifications}} \\
+Figure~\ref{fig:software-specs} in the Appendix shows our software specifications for our project. This 
+includes our choice of system, libraries, and other tools.

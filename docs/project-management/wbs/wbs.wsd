@@ -1,0 +1,26 @@
+@startmindmap wbs
+skinparam backgroundColor #2E2E2E
+skinparam nodeBorderColor #FFFFFF
+skinparam nodeFontColor #FFFFFF
+skinparam nodeBackgroundColor #4F4F4F
+skinparam nodeBorderThickness 2
+skinparam arrowColor #FFFFFF
+skinparam arrowThickness 2
+
+* IOT Based Soil & Crop Monitoring
+** Wireless sensor network
+*** Hardware systems
+**** System design
+**** Component sourcing
+**** Component installation
+**** System testing
+*** Data collection program
+*** Data transmission program
+*** Integration tests
+
+** Database
+*** Database design
+*** Database provider selection
+
+** Data transmission tests
+@endmindmap

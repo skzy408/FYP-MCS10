@@ -1,0 +1,11 @@
+{
+	"nodes":[
+		{"id":"bbc21a1857d4d066","type":"text","text":"IOT Based Soil & Crop Monitoring","x":-520,"y":80,"width":320,"height":60},
+		{"id":"b3b0ece1cb4a7081","type":"text","text":"Sensor Network","x":-120,"y":20,"width":183,"height":60},
+		{"id":"11e03a95c07f9fe7","type":"text","text":"Database","x":-120,"y":140,"width":141,"height":60}
+	],
+	"edges":[
+		{"id":"eb23666a08caf771","fromNode":"bbc21a1857d4d066","fromSide":"right","toNode":"b3b0ece1cb4a7081","toSide":"left"},
+		{"id":"fe2f6832c60ae353","fromNode":"bbc21a1857d4d066","fromSide":"right","toNode":"11e03a95c07f9fe7","toSide":"left"}
+	]
+}
